@@ -147,6 +147,8 @@ sample/app.log     400 lines of synthetic logs with a payment timeout spike and 
 sample/payments-svc  the service behind that spike, with the bug, its tests, a CLAUDE.md and a skill
 1-... to 6-...     one folder per option, each with run.py and a README; 2 and 3 also have fix.py
 compare.py         runs the options and prints the comparison
+churn-tracker/     a second example: a knowledge worker's prototype taken to an unattended
+                   agent, one folder per stage (prototype, package, harden, run)
 tests/             offline tests: python -m unittest discover tests
 ```
 

@@ -1,0 +1,40 @@
+# Weekly churn briefs as a Kubernetes CronJob.
+# Works for every path. For Path C (self-hosted Managed Agents on Bedrock),
+# the CMA_SELF_HOSTED_* values point at the cma-server inside the cluster.
+# The image is this folder plus requirements.txt; build it yourself.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: churn-briefs-weekly
+spec:
+  schedule: "0 6 * * 1"          # Monday 6 AM
+  timeZone: "America/Denver"
+  concurrencyPolicy: Forbid       # never two runs at once
+  jobTemplate:
+    spec:
+      backoffLimit: 0             # a failed run alerts; it doesn't silently retry
+      template:
+        spec:
+          serviceAccountName: churn-briefs   # IAM role for Bedrock (nightly) via IRSA or Pod Identity
+          restartPolicy: Never
+          containers:
+            - name: run
+              image: registry.example.com/churn-tracker:latest
+              workingDir: /app/3-harden
+              command: ["sh", "-c", "python -m churn.score --data /exports && python -m churn.run_weekly --data /exports"]
+              env:
+                - name: AWS_REGION
+                  value: us-east-1
+                - name: CMA_SELF_HOSTED_URL
+                  value: http://cma-server.cma.svc:8080   # your cma-server's in-cluster address
+                - name: CMA_SELF_HOSTED_API_KEY
+                  valueFrom:
+                    secretKeyRef: {name: cma-server-api-key, key: key}
+              volumeMounts:
+                - {name: exports, mountPath: /exports, readOnly: true}
+                - {name: agent-state, mountPath: /app/3-harden/.agent.json, subPath: .agent.json}
+          volumes:
+            - name: exports
+              persistentVolumeClaim: {claimName: churn-exports}
+            - name: agent-state
+              configMap: {name: churn-agent-state}

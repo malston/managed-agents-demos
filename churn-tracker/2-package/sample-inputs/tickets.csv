@@ -1,0 +1,14 @@
+ticket_id,account_id,opened,severity,subject,status
+T100,A001,2026-11-03,sev2,Route export times out for large fleets,open
+T101,A001,2026-11-12,sev2,Route export still timing out,open
+T102,A001,2026-11-19,sev3,Can we get a CSV of all routes for our new tool?,open
+T110,A003,2026-10-30,sev3,How do we remove users in bulk?,closed
+T111,A003,2026-11-14,sev3,Need data export before end of contract,open
+T120,A007,2026-11-10,sev1,SSO login failing for all users,closed
+T121,A007,2026-11-17,sev1,SSO login failing again after fix,open
+T130,A008,2026-11-04,sev2,Invoice totals wrong after price change,open
+T131,A008,2026-11-06,sev2,Invoice totals still wrong,open
+T132,A008,2026-11-11,sev3,Who is our account manager now?,open
+T133,A008,2026-11-18,sev2,Third billing error this month,open
+T140,A006,2026-11-05,sev3,Feature request: dark mode,closed
+T150,A010,2026-11-13,sev3,Question about API rate limits,closed

@@ -1,0 +1,11 @@
+account_id,name,plan,arr_usd,seats,renewal_date,csm
+A001,Acme Logistics,enterprise,240000,400,2027-01-15,csm-east
+A002,Birch Health,enterprise,180000,250,2027-03-01,csm-east
+A003,Cobalt Retail,growth,60000,80,2026-12-20,csm-west
+A004,Delta Freight,growth,45000,60,2027-06-30,csm-west
+A005,Elm Studios,starter,12000,15,2027-02-10,csm-pooled
+A006,Fjord Energy,enterprise,300000,500,2027-02-28,csm-east
+A007,Granite Bank,enterprise,220000,300,2027-05-15,csm-east
+A008,Harbor Foods,growth,50000,70,2027-01-05,csm-west
+A009,Iris Media,starter,9000,10,2027-04-01,csm-pooled
+A010,Juniper Labs,growth,70000,90,2027-08-20,csm-west

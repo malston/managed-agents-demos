@@ -1,0 +1,1 @@
+anthropic[bedrock,aws]>=2.14.0
